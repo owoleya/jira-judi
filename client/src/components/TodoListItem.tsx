@@ -1,4 +1,4 @@
-import { Pencil, Trash } from "lucide-react";
+import { Pencil, Trash, Dices } from "lucide-react";
 import { type Todo, useTodosStore } from "../shared/todos.store";
 
 export default function TodoListItem({ todo }: { todo: Todo }) {
@@ -18,6 +18,14 @@ export default function TodoListItem({ todo }: { todo: Todo }) {
 				{todo.title}
 			</span>
 			<div className="flex gap-2">
+				<button
+					id="gamble"
+					type="button"
+					className="bg-green-700 text-blue-100 hover:text-white rounded-md p-2"
+					onClick={() => todo.completed ? todosStore.enableResults(todo.id) : todosStore.enableGambling(todo.id)}
+				>
+					<Dices size={20} />
+				</button>
 				<button
 					id="edit"
 					type="button"

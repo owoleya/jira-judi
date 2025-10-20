@@ -5,6 +5,7 @@ import TodoAddForm from "./components/TodoAddForm";
 import TodoEditModal from "./components/TodoEditModal";
 import TodoList from "./components/TodoList";
 import { useTodosStore } from "./shared/todos.store";
+import TodoGambleModal from "./components/TodoGambleModal";
 
 function App() {
 	const [isLoading, setIsLoading] = useState(true);
@@ -64,6 +65,7 @@ function App() {
 			}
 
 			<TodoEditModal />
+			<TodoGambleModal />
 			<Toaster />
 		</>
 	);

@@ -11,11 +11,15 @@ export type Todo = TodoSelect;
 type TodoState = {
 	todos: TodoSelect[];
 	currentlyEditing: TodoSelect["id"] | null;
+	currentlyGambling: TodoSelect["id"] | null;
+	resultsDecided: TodoSelect["id"] | null;
 };
 
 const initialState: TodoState = {
 	todos: [],
 	currentlyEditing: null,
+	currentlyGambling: null,
+	resultsDecided: null,
 };
 
 export const useTodosStore = create(
@@ -60,5 +64,13 @@ export const useTodosStore = create(
 			set((state) => ({ ...state, currentlyEditing: id })),
 		disableEditing: () =>
 			set((state) => ({ ...state, currentlyEditing: null })),
+		enableGambling: (id: TodoSelect["id"]) =>
+			set((state) => ({ ...state, currentlyGambling: id })),
+		disableGambling: () =>
+			set((state) => ({ ...state, currentlyGambling: null })),
+		enableResults: (id: TodoSelect["id"]) =>
+			set((state) => ({ ...state, resultsDecided: id })),
+		disableResults: () =>
+			set((state) => ({ ...state, resultsDecided: null })),
 	})),
 );
