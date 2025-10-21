@@ -7,21 +7,17 @@ export default function TodoGambleModal() {
         state.todos.find((t) => t.id === state.currentlyGambling),
     );
 
-    const [amount, setAmount] = useState(todo?.amount || 0);
-    const [error, setError] = useState("");
+    const [betAmount, setBetAmount] = useState<number>(0);
+    const [selectedOutcome, setSelectedOutcome] = useState<"A" | "B" | null>(null);
     const modalRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
-        if (!amount && todo) {
-            setAmount(todo.amount);
-        }
-
-        if (todo && !error) {
+        if (todo) {
             modalRef.current?.showModal();
         } else {
             modalRef.current?.close();
         }
-    }, [amount, todo]);
+    }, [todo]);
 
     return (
         todo && (
@@ -32,39 +28,57 @@ export default function TodoGambleModal() {
                 <form
                     className="flex flex-col gap-3 py-3 px-4  bg-slate-300 min-w-[300px]"
                     onSubmit={(e) => {
-                        if (amount < 1) {
-                            setError("Amount must be 1 or greater");
-                            return;
-                        }
-
                         e.preventDefault();
-                        todosStore.updateTodo(todo.id, { amount: todo?.amount + amount });
+                        todosStore.updateTodo(todo.id, { amount: todo?.amount + betAmount });
                         todosStore.disableGambling();
 
                         // reset form state
-                        setAmount(0);
-                        setError("");
+                        setBetAmount(0);
+                        setSelectedOutcome(null);
                         (e.target as HTMLFormElement).reset();
                     }}
                 >
                     <h1 className="text-2xl text-bold">Place your bets!</h1>
+                    <h3 className="text-md">Choose Outcomes:</h3>
+                    <div className="flex gap-3 justify-center">
+                        <button
+                            type="submit"
+                            className={`bg-green-600 text-white rounded-lg px-4 py-2 w-full hover:cursor-pointer ${
+                                selectedOutcome === "A"
+                                    ? "ring-2 ring-black"
+                                    : ""
+                            }`}
+                            onClick={() => setSelectedOutcome("A")}
+                        >
+                            Completed in Time
+                        </button>
+                        <button
+                            type="button"
+                            className={`bg-green-600 text-white rounded-lg px-4 py-2 w-full hover:cursor-pointer ${
+                                selectedOutcome === "B"
+                                    ? "ring-2 ring-black"
+                                    : ""
+                            }`}
+                            onClick={() => setSelectedOutcome("B")}
+                        >
+                            Missed Deadline
+                        </button>
+                    </div>
                     <h3 className="text-md">Current Pot: RM {todo?.amount} </h3>
                     <input
                         type='number'
                         required
                         autoFocus
                         onChange={(e) => {
-                            setAmount(Number(e.target.value)); 
-                            if (error) setError("");
+                            setBetAmount(Number(e.target.value)); 
                         }}
                         className="rounded-xl p-3 w-full bg-slate-100 outline-slate-500"
                     />
-                    {/* Error message if non-positive number */}
-                    {error && <p className="text-red-600 text-sm">{error}</p>}
                     <div className="flex gap-3 justify-center">
                         <button
                             type="submit"
-                            className="bg-sky-700 text-white rounded-lg px-4 py-2"
+                            className="bg-sky-700 text-white rounded-lg px-4 py-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                            disabled={betAmount < 1 && betAmount != null}
                         >
                             Bet
                         </button>
